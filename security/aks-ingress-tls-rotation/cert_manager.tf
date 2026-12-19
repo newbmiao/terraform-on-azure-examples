@@ -28,7 +28,7 @@ resource "terraform_data" "certificate" {
   input = {
     name       = each.value.certificate
     namespace  = var.cluster.namespace
-    secretName = each.value.secret_name # matches the tls.secretName of that environment's Ingress
+    secretName = each.value.managed_secret
     dnsNames   = [each.value.hostname]
     zone       = each.value.zone
     issuerRef = {

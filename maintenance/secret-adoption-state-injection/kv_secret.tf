@@ -22,7 +22,7 @@ resource "terraform_data" "key_vault_secret" {
   lifecycle {
     precondition {
       condition     = local.source_values[each.value.source].value != ""
-      error_message = "The source value is empty: fill in the plaintext for ${each.value.source} first, then push state."
+      error_message = "The sample source value for ${each.value.source} must be nonempty."
     }
   }
 }

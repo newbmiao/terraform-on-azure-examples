@@ -1,4 +1,4 @@
-# The Ingress only references the Secret name; TLS terminates at the edge, plain HTTP inside the cluster
+# Final state after cutover. Front Door uses HTTPS to Ingress, then HTTP to the backend.
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
@@ -9,7 +9,7 @@ spec:
   tls:
     - hosts:
         - api-dev.crest.example.com
-      secretName: crest-tls-dev
+      secretName: crest-tls-dev-cm
   rules:
     - host: api-dev.crest.example.com
       http:
@@ -32,7 +32,7 @@ spec:
   tls:
     - hosts:
         - api.crest.example.com
-      secretName: crest-tls-prod
+      secretName: crest-tls-prod-cm
   rules:
     - host: api.crest.example.com
       http:

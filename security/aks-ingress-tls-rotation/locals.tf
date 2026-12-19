@@ -1,12 +1,4 @@
 locals {
-  # A Secret can only have one writer: with both paths enabled, the later write overwrites the earlier one
-  secret_writers = compact([
-    var.legacy_kv_csi.enabled ? "secrets-store-csi" : "",
-    var.cert_manager.enabled ? "cert-manager" : "",
-  ])
-
-  secret_owner = length(local.secret_writers) == 1 ? local.secret_writers[0] : "conflict"
-
   # One child zone can be shared by multiple environments; for per-environment isolation, give each a different zone in tfvars
   env_zones = distinct([for name, env in var.environments : env.zone])
 
@@ -20,10 +12,27 @@ locals {
 
   environment_certificates = {
     for name, env in var.environments : name => {
-      certificate = env.certificate
-      hostname    = env.hostname
-      zone        = env.zone
-      secret_name = "${var.tls.secret_name}-${name}"
+      certificate    = env.certificate
+      hostname       = env.hostname
+      zone           = env.zone
+      legacy_secret  = "${var.tls.secret_name}-${name}"
+      managed_secret = "${var.tls.secret_name}-${name}-cm"
     }
   }
+
+  # Model both writers while keeping the live Ingress on its current Secret.
+  routes = {
+    for name, cert in local.environment_certificates : name => {
+      active = var.legacy_kv_csi.enabled ? cert.legacy_secret : cert.managed_secret
+      writers = merge(
+        var.legacy_kv_csi.enabled ? { (cert.legacy_secret) = "secrets-store-csi" } : {},
+        var.cert_manager.enabled ? { (cert.managed_secret) = "cert-manager" } : {}
+      )
+    }
+  }
+
+  writer_targets = concat(
+    var.legacy_kv_csi.enabled ? [for c in local.environment_certificates : c.legacy_secret] : [],
+    var.cert_manager.enabled ? [for c in local.environment_certificates : c.managed_secret] : []
+  )
 }

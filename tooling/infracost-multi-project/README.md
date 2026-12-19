@@ -5,13 +5,12 @@ Infracost example: `pulse-dev` / `pulse-prod` share `stacks/pulse/`; the autovar
 ## Run
 
 ```bash
-cd stacks/pulse && terraform init
-terraform plan -var-file=config/dev/terraform.auto.tfvars
-
-# from this directory (where infracost.yml lives)
-infracost scan --json > /tmp/infracost-baseline.json
-# change config/dev or config/prod terraform.auto.tfvars
-infracost diff --compare-to /tmp/infracost-baseline.json
+report_dir=$(mktemp -d)
+infracost scan --json > "$report_dir/baseline.json"
+# Edit the dev or prod terraform.auto.tfvars under stacks/pulse/config.
+infracost scan --json > "$report_dir/current.json"
+infracost inspect --file "$report_dir/baseline.json" --summary
+infracost inspect --file "$report_dir/current.json" --summary
 ```
 
 ## Sample diffs (measured locally; prices drift)
@@ -38,4 +37,4 @@ total ≈ +$1,150  ($822 → $1,972)
 | Scale-up | `pg.sku`, `aca.*` (prod already runs one tier above dev) |
 | Large delta | prod scale-up + `diff.enabled = true` |
 
-In a PR, paste the delta from the **Changed project** table — not the whole-repo total.
+Compare the same project in both summaries to find its monthly cost change.

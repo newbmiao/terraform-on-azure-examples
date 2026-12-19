@@ -19,4 +19,6 @@ terraform plan
 | `variables.tf` | Input shapes for APIs, products, and per-team access |
 | `locals.tf` | Platform/portal split and the cartesian products |
 | `apim_drift.tf` | `terraform_data` plays the API, policy, backend, product-API link, and assignment, with lifecycle ignores |
-| `outputs.tf` | Managed vs. portal-owned scopes and the drift surface |
+| `outputs.tf` | Managed vs. portal-owned scopes, drift surface, and `service_reader_scopes` |
+
+The sample enables `grant_service_reader` for Relay. It grants read access across the APIM instance while write assignments remain scoped to the team's child resources.

@@ -18,7 +18,7 @@ pe_db_inbound_db_sources = {
 ado_elastic_pool = {
   name                  = "vmss-eg-agents-dev-sea"
   vmss_name             = "vmss-eg-agents-dev-sea"
-  service_endpoint_name = "sc-eg-dev-arm-wif"
+  service_endpoint_name = "sc-eg-dev-agent-pool-operator"
   desired_idle          = 0
   max_capacity          = 3
 }

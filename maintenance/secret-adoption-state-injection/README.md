@@ -18,12 +18,12 @@ terraform plan
 | `case.auto.tfvars` | The `key_vault_secrets` sheet and adoption inputs |
 | `variables.tf` | Input shapes |
 | `pg_admin_password.tf` | `random_password.admin`, used as-is; `length` matches the real one |
-| `pg_server.tf` | `administrator_password_wo` / `_wo_version` fields — the password ships only when the version bumps |
+| `pg_server.tf` | Models the write-only password version without storing the password in its input |
 | `entra_password.tf` | `local.adopted_password` for the `azuread_application_password` state instance (no import support, injection only) |
 | `kv_secret.tf` | `azurerm_key_vault_secret` `for_each` keyed off `key_vault_secrets` |
 | `outputs.tf` | Password version, credential metadata (no plaintext), and per-copy expiry |
 
-The adoption step itself isn't run here: in a real environment you `terraform import random_password.admin '<password>'`, align `length`, get a clean plan, then start rotating.
+The local plan uses fictional inputs. The PostgreSQL model records the password version without receiving the raw password.
 
 ## Try
 

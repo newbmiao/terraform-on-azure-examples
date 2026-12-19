@@ -7,5 +7,6 @@ resource "azurerm_storage_account" "relay_blob" {
   account_replication_type = "LRS"
 
   allow_nested_items_to_be_public = true
-  min_tls_version                 = "TLS1_0"
+  min_tls_version                 = "TLS1_2"
+  public_network_access_enabled   = true
 }

@@ -10,7 +10,7 @@ resource "terraform_data" "ado_agent_vmss" {
   }
 }
 
-# azuredevops_elastic_pool — a WIF ARM service connection attached to the VMSS
+# azuredevops_elastic_pool — an ARM service connection backed by a service principal key
 resource "terraform_data" "ado_elastic_pool" {
   input = {
     azure_resource      = "azuredevops_elastic_pool"

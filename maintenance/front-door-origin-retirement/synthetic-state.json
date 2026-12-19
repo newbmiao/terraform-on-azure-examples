@@ -1,0 +1,166 @@
+{
+  "version": 4,
+  "terraform_version": "1.4.0",
+  "serial": 1,
+  "lineage": "00000000-0000-4000-8000-000000000001",
+  "outputs": {},
+  "resources": [
+    {
+      "mode": "managed",
+      "type": "terraform_data",
+      "name": "origin",
+      "provider": "provider[\"terraform.io/builtin/terraform\"]",
+      "instances": [
+        {
+          "index_key": "relay-old",
+          "schema_version": 0,
+          "attributes": {
+            "id": "relay-old",
+            "input": {
+              "value": "{\"host_name\":\"relay-legacy.example.com\",\"origin_group_key\":\"relay-legacy\"}",
+              "type": "string"
+            },
+            "output": {
+              "value": "{\"host_name\":\"relay-legacy.example.com\",\"origin_group_key\":\"relay-legacy\"}",
+              "type": "string"
+            },
+            "triggers_replace": null
+          },
+          "sensitive_attributes": []
+        },
+        {
+          "index_key": "relay-current",
+          "schema_version": 0,
+          "attributes": {
+            "id": "relay-current",
+            "input": {
+              "value": "{\"host_name\":\"relay-current.example.com\",\"origin_group_key\":\"relay-current\"}",
+              "type": "string"
+            },
+            "output": {
+              "value": "{\"host_name\":\"relay-current.example.com\",\"origin_group_key\":\"relay-current\"}",
+              "type": "string"
+            },
+            "triggers_replace": null
+          },
+          "sensitive_attributes": []
+        },
+        {
+          "index_key": "pulse-current",
+          "schema_version": 0,
+          "attributes": {
+            "id": "pulse-current",
+            "input": {
+              "value": "{\"host_name\":\"pulse-current.example.com\",\"origin_group_key\":\"pulse-current\"}",
+              "type": "string"
+            },
+            "output": {
+              "value": "{\"host_name\":\"pulse-current.example.com\",\"origin_group_key\":\"pulse-current\"}",
+              "type": "string"
+            },
+            "triggers_replace": null
+          },
+          "sensitive_attributes": []
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "terraform_data",
+      "name": "route",
+      "provider": "provider[\"terraform.io/builtin/terraform\"]",
+      "instances": [
+        {
+          "index_key": "relay-api",
+          "schema_version": 0,
+          "attributes": {
+            "id": "relay-api",
+            "input": {
+              "value": "{\"custom_domain\":\"relay.example.com\",\"origin_group_key\":\"relay-current\",\"origin_ids\":[\"relay-current\"],\"patterns_to_match\":[\"/api/*\"]}",
+              "type": "string"
+            },
+            "output": {
+              "value": "{\"custom_domain\":\"relay.example.com\",\"origin_group_key\":\"relay-current\",\"origin_ids\":[\"relay-current\"],\"patterns_to_match\":[\"/api/*\"]}",
+              "type": "string"
+            },
+            "triggers_replace": null
+          },
+          "sensitive_attributes": [],
+          "dependencies": [
+            "terraform_data.origin"
+          ]
+        },
+        {
+          "index_key": "pulse-web",
+          "schema_version": 0,
+          "attributes": {
+            "id": "pulse-web",
+            "input": {
+              "value": "{\"custom_domain\":\"pulse.example.com\",\"origin_group_key\":\"pulse-current\",\"origin_ids\":[\"pulse-current\"],\"patterns_to_match\":[\"/*\"]}",
+              "type": "string"
+            },
+            "output": {
+              "value": "{\"custom_domain\":\"pulse.example.com\",\"origin_group_key\":\"pulse-current\",\"origin_ids\":[\"pulse-current\"],\"patterns_to_match\":[\"/*\"]}",
+              "type": "string"
+            },
+            "triggers_replace": null
+          },
+          "sensitive_attributes": [],
+          "dependencies": [
+            "terraform_data.origin"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "terraform_data",
+      "name": "security_policy",
+      "provider": "provider[\"terraform.io/builtin/terraform\"]",
+      "instances": [
+        {
+          "index_key": "relay",
+          "schema_version": 0,
+          "attributes": {
+            "id": "relay",
+            "input": {
+              "value": "{\"domains\":[\"relay.example.com\"]}",
+              "type": "string"
+            },
+            "output": {
+              "value": "{\"domains\":[\"relay.example.com\"]}",
+              "type": "string"
+            },
+            "triggers_replace": null
+          },
+          "sensitive_attributes": [],
+          "dependencies": [
+            "terraform_data.origin",
+            "terraform_data.route"
+          ]
+        },
+        {
+          "index_key": "pulse",
+          "schema_version": 0,
+          "attributes": {
+            "id": "pulse",
+            "input": {
+              "value": "{\"domains\":[\"pulse.example.com\"]}",
+              "type": "string"
+            },
+            "output": {
+              "value": "{\"domains\":[\"pulse.example.com\"]}",
+              "type": "string"
+            },
+            "triggers_replace": null
+          },
+          "sensitive_attributes": [],
+          "dependencies": [
+            "terraform_data.origin",
+            "terraform_data.route"
+          ]
+        }
+      ]
+    }
+  ]
+}

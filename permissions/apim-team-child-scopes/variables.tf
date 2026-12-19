@@ -20,12 +20,13 @@ variable "app_products" {
 variable "apim_api_access" {
   description = "Per-team scoped assignment configuration sheet."
   type = map(object({
-    api_names          = optional(list(string), [])
-    backend_names      = optional(list(string), [])
-    product_names      = optional(list(string), [])
-    subscription_names = optional(list(string), [])
-    named_value_names  = optional(list(string), [])
-    users              = optional(list(string), [])
+    api_names            = optional(list(string), [])
+    backend_names        = optional(list(string), [])
+    product_names        = optional(list(string), [])
+    subscription_names   = optional(list(string), [])
+    named_value_names    = optional(list(string), [])
+    users                = optional(list(string), [])
+    grant_service_reader = optional(bool, false)
   }))
   default = {}
 }

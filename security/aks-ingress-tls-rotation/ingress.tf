@@ -9,20 +9,19 @@ resource "terraform_data" "ingress" {
     host               = each.value.hostname
     tls = {
       hosts       = [each.value.hostname]
-      secret_name = each.value.secret_name # neither path changes this line
+      secret_name = local.routes[each.key].active
     }
     backend = "crest-api:80"
   }
 
   lifecycle {
     precondition {
-      condition     = length(local.secret_writers) <= 1
-      error_message = "A Secret can only have one writer: legacy_kv_csi and cert_manager must not both be enabled."
+      condition     = contains(keys(local.routes[each.key].writers), local.routes[each.key].active)
+      error_message = "The selected Ingress Secret needs an enabled writer."
     }
-
     precondition {
-      condition     = length(local.secret_writers) >= 1
-      error_message = "There must be at least one writer: enable legacy_kv_csi or cert_manager, otherwise the Ingress gets no Secret."
+      condition     = length(local.writer_targets) == length(distinct(local.writer_targets))
+      error_message = "Two writers target the same Secret in the shared namespace."
     }
   }
 }

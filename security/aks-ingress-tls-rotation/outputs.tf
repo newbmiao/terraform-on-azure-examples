@@ -1,12 +1,13 @@
 output "secret" {
   value = {
     for name, cert in local.environment_certificates : name => {
-      name      = cert.secret_name
+      name      = local.routes[name].active
       namespace = var.cluster.namespace
       host      = cert.hostname
       zone      = cert.zone
-      owner     = local.secret_owner
-      issuer    = var.cert_manager.enabled ? var.cert_manager.issuer_name : null
+      owner     = lookup(local.routes[name].writers, local.routes[name].active, null)
+      writers   = local.routes[name].writers
+      issuer    = !var.legacy_kv_csi.enabled && var.cert_manager.enabled ? var.cert_manager.issuer_name : null
     }
   }
 }

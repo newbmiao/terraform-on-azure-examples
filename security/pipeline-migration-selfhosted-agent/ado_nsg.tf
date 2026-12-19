@@ -17,14 +17,23 @@ locals {
         destination_address_prefix = "Internet"
         note                       = "package pulls via NAT"
       }
-      "ado/out/Internet/53" = {
+      "ado/out/AzurePlatformDNS/udp-53" = {
         direction                  = "Outbound"
         access                     = "Allow"
         priority                   = 1120
         protocol                   = "Udp"
         destination_port_range     = "53"
-        destination_address_prefix = "Internet"
-        note                       = "resolution via NAT"
+        destination_address_prefix = "AzurePlatformDNS"
+        note                       = "DNS queries to the Azure-provided resolver"
+      }
+      "ado/out/AzurePlatformDNS/tcp-53" = {
+        direction                  = "Outbound"
+        access                     = "Allow"
+        priority                   = 1130
+        protocol                   = "Tcp"
+        destination_port_range     = "53"
+        destination_address_prefix = "AzurePlatformDNS"
+        note                       = "TCP DNS queries to the Azure-provided resolver"
       }
       (local.ado_db_rule_key) = {
         direction                    = "Outbound"

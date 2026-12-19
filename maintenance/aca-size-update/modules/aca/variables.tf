@@ -8,6 +8,8 @@ variable "live" {
     cpu               = number
     memory            = string
     ephemeral_storage = string
+    scale             = optional(any, {})
+    sidecars          = optional(any, [])
   })
 }
 

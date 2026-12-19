@@ -1,5 +1,14 @@
 # Org-wide rule: Storage Account blob public access off (lesson tooling/tfpolicy-hcl-policy).
 
+policy {
+  required_providers {
+    azurerm = {
+      source  = "hashicorp/azurerm"
+      version = "4.77.0"
+    }
+  }
+}
+
 resource_policy "azurerm_storage_account" "no_public_nested_blobs" {
   enforcement_level = "mandatory"
 

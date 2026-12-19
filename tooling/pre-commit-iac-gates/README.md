@@ -23,23 +23,24 @@ Local gate example, split into two tiers:
 ## Verify Terraform first
 
 ```bash
-cd demo-stack
+cd tooling/pre-commit-iac-gates/demo-stack
 terraform init
 terraform fmt
 terraform plan
 terraform test
+cd ../../..
 ```
 
 ## Install Git hooks
 
-From this directory in the **examples repository** (published path `tooling/pre-commit-iac-gates/`):
+Run these commands from the root of the examples repository:
 
 ```bash
 pre-commit clean
-pre-commit install --config .pre-commit-config.yaml --install-hooks -t pre-commit -t pre-push --overwrite
-pre-commit run --config .pre-commit-config.yaml terraform_test
-pre-commit run --config .pre-commit-config.yaml tfpolicy_test
-pre-commit run --config .pre-commit-config.yaml infracost_diff --hook-stage pre-push
+pre-commit install --config tooling/pre-commit-iac-gates/.pre-commit-config.yaml --install-hooks -t pre-commit -t pre-push --overwrite
+pre-commit run --config tooling/pre-commit-iac-gates/.pre-commit-config.yaml terraform_test
+pre-commit run --config tooling/pre-commit-iac-gates/.pre-commit-config.yaml tfpolicy_test
+pre-commit run --config tooling/pre-commit-iac-gates/.pre-commit-config.yaml infracost_diff --hook-stage pre-push
 ```
 
 The first run initializes previous and current from the same scan, so the diff is zero. From the second run on, the hook keeps the last result and writes three files:
@@ -50,7 +51,7 @@ The first run initializes previous and current from the same scan, so the diff i
 .reports/infracost-diff.txt
 ```
 
-Both local hooks set `verbose: true`: `terraform_test` shows test output even on success; `infracost_diff` shows the cost summary and saves the same content to `.reports/infracost-diff.txt`. `.reports/` is gitignored and safe to keep around. Here "previous" means **the last successful scan on this machine**, not a remote branch. Infracost needs local authentication. This provider-free stack demonstrates **when a cost estimate triggers**; a real monthly-cost project should point `infracost.yml` at Terraform roots containing supported cloud resources. Local and CI should read the same project list.
+Both local hooks set `verbose: true`: `terraform_test` shows test output even on success; `infracost_diff` shows the current cost summary and saves its diff against the previous summary to `.reports/infracost-diff.txt`. `.reports/` is gitignored and safe to keep around. Here "previous" means **the last successful scan on this machine**, not a remote branch. Infracost needs local authentication. This provider-free stack demonstrates **when a cost estimate triggers**; a real monthly-cost project should point `infracost.yml` at Terraform roots containing supported cloud resources. Local and CI should read the same project list.
 
 <!-- BEGIN_TF_DOCS -->
 

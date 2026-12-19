@@ -5,7 +5,7 @@ metadata:
   name: crest-tls-dev
   namespace: ingress-nginx
 spec:
-  secretName: crest-tls-dev
+  secretName: crest-tls-dev-cm
   dnsNames:
     - api-dev.crest.example.com
   issuerRef:
@@ -18,7 +18,7 @@ metadata:
   name: crest-tls-prod
   namespace: ingress-nginx
 spec:
-  secretName: crest-tls-prod
+  secretName: crest-tls-prod-cm
   dnsNames:
     - api.crest.example.com
   issuerRef:

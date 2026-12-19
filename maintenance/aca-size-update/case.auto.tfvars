@@ -7,6 +7,16 @@ live = {
   cpu               = 0.5
   memory            = "1Gi"
   ephemeral_storage = "2Gi"
+  scale = {
+    rules = [{
+      name = "http"
+      http = { metadata = { concurrentRequests = "20" } }
+    }]
+  }
+  sidecars = [{
+    name  = "metrics"
+    image = "registry.example/metrics:1.2.0"
+  }]
 }
 
 # Terraform-owned sizing (same names as the real aca_app variables).

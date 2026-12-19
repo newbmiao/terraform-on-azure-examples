@@ -71,3 +71,20 @@ resource "terraform_data" "apim_scoped_assignment" {
     user  = each.value.user
   }
 }
+
+# Plays an azurerm_role_assignment for Portal readers at the APIM service scope.
+resource "terraform_data" "apim_service_reader" {
+  for_each = {
+    for reader in flatten([
+      for team, access in var.apim_api_access : [
+        for user in access.users : { team = team, user = user }
+      ] if access.grant_service_reader
+    ]) : "${reader.team}/${reader.user}" => reader
+  }
+
+  input = {
+    scope                = var.apim_service_id
+    role_definition_name = "API Management Service Reader Role"
+    user                 = each.value.user
+  }
+}

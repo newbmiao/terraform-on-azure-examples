@@ -12,9 +12,9 @@ checkov --config-file .checkov.yaml
 
 | File | Contents |
 |------|----------|
-| `.checkov.yaml` | Four targeted skips, each with a comment |
-| `demo-stack/relay_storage.tf` | No skips — public network/TLS checks still fail |
-| `demo-stack/harbor_kv.tf` · `harbor_kv_secret.tf` | The hits for `CKV_AZURE_189` / `42` / `41` |
+| `.checkov.yaml` | Directory-wide Queue logging exception |
+| `demo-stack/relay_storage.tf` | Storage account with public access findings |
+| `demo-stack/harbor_kv.tf` · `harbor_kv_secret.tf` | Resource-level exceptions for `CKV_AZURE_189`, `CKV_AZURE_42`, and `CKV_AZURE_41` |
 | `demo-stack/harbor_blob.tf` | Team-level Blob; `CKV_AZURE_33` is held down by the skip |
 
 ## Skip ↔ file (only entries that actually hit)
@@ -26,6 +26,4 @@ checkov --config-file .checkov.yaml
 | Intentional | `CKV_AZURE_41` | `harbor_kv_secret.tf` |
 | Deferred | `CKV_AZURE_33` | `harbor_blob.tf` (all Storage in the directory) |
 
-**Should still fail (not skipped):** `59` / `44` / `190` on `relay_storage.tf`; `109` / `110` on `harbor_kv.tf`.
-
-`Skipped checks: 0` in the summary is normal: a configured skip means the CKV never runs, so it isn't counted as skipped.
+The scan is expected to exit nonzero. For example, `CKV_AZURE_190` still flags public network access on `relay_storage.tf`.

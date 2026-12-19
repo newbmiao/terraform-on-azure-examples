@@ -29,9 +29,7 @@ environments = {
   }
 }
 
-# Cutover period: the old objects still run in the cluster, so set legacy_kv_csi.enabled to true
-# to mark the Secret as owned by the old path; once the cert-manager Certificate is ready and the
-# Secret contents are confirmed switched over, flip it to false and delete the old objects under k8s/.
+# Final state. For staged migration see README; enable CSI first and keep it until verified.
 legacy_kv_csi = {
   enabled = false
 }

@@ -51,7 +51,7 @@ resource "terraform_data" "sizing" {
 
 locals {
   # Every action rebuild needs a fresh one; truncating just the fingerprint collides with the previous round and the server won't mint a new revision.
-  revision_suffix = substr(md5(format("%s:%s", local.sizing_trigger_fingerprint, plantimestamp())), 0, 12)
+  revision_suffix = format("size-%s", substr(md5(format("%s:%s", local.sizing_trigger_fingerprint, plantimestamp())), 0, 12))
 
   # --- Mirrors patch_properties / template_patch_body: live ⊕ size ---
   # containers is an array — supplying it replaces the whole block, so container rows must be carried back in full;
@@ -66,11 +66,11 @@ locals {
   template_patch_body = merge(
     {
       revisionSuffix = local.revision_suffix
-      scale = {
+      scale = merge(var.live.scale, {
         minReplicas = var.min_replicas
         maxReplicas = var.max_replicas
-      }
-      containers = [
+      })
+      containers = concat([
         merge(
           local.template_live_container,
           {
@@ -84,7 +84,7 @@ locals {
           },
           local.template_container_patch_overrides,
         )
-      ]
+      ], var.live.sidecars)
     },
     # volumes also belong to this layer; when there are no mounts, omit the block entirely rather than sending an empty array.
     local.volumes_enabled ? { volumes = local.template_volumes } : {},
@@ -92,12 +92,6 @@ locals {
 
   patch_properties = {
     template = local.template_patch_body
-    # Switch traffic after the new revision exists; the pipeline may have pinned traffic to the old one.
-    configuration = {
-      ingress = {
-        traffic = [{ latestRevision = true, weight = 100 }]
-      }
-    }
   }
 }
 

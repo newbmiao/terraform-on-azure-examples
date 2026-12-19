@@ -25,7 +25,7 @@ output "routes" {
 output "compression_exceptions" {
   value = {
     for key, route in local.static_routes : key => route.patterns_to_match[0]
-    if !route.compression_enabled
+    if contains(var.edge.no_compress_patterns, route.patterns_to_match[0])
   }
 }
 

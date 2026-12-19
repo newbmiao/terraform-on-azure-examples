@@ -7,7 +7,6 @@ resource "terraform_data" "server" {
   input = {
     name                              = var.server.name
     administrator_login               = var.administrator_login
-    administrator_password_wo         = random_password.admin.result
     administrator_password_wo_version = var.admin_password_version
   }
 }

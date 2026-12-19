@@ -33,7 +33,7 @@ variable "legacy_kv_csi" {
   type = object({
     enabled = bool
   })
-  description = "Switch for the old path, used only during cutover to block one of the two Secret-writing routes; the cluster-side objects live under k8s/retired/."
+  description = "Keep CSI writing the original Secrets until all origins have switched and been verified."
 }
 
 variable "cert_manager" {

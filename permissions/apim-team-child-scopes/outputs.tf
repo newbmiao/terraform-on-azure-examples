@@ -19,3 +19,10 @@ output "backend_body_ignore" {
     for k, v in terraform_data.apim_backend : k => v.input.lifecycle_ignore
   }
 }
+
+output "service_reader_scopes" {
+  description = "Optional Portal readers at the service scope, separate from child-scoped write access."
+  value = {
+    for key, reader in terraform_data.apim_service_reader : key => reader.input.scope
+  }
+}

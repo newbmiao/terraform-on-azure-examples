@@ -1,6 +1,5 @@
-version: 0.1
+version: "0.3"
 
 projects:
   - name: eg-workloads
     path: demo-stack
-    skip_autodetect: true

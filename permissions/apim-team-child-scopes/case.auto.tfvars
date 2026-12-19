@@ -25,12 +25,13 @@ app_products = {
 
 apim_api_access = {
   relay = {
-    api_names          = ["relay-partner-api"]
-    backend_names      = ["relay-partner-api"]
-    product_names      = ["relay-partner"]
-    subscription_names = ["relay-partner-key"]
-    named_value_names  = ["relay-backend-key"]
-    users              = ["owen.relay"]
+    api_names            = ["relay-partner-api"]
+    backend_names        = ["relay-partner-api"]
+    product_names        = ["relay-partner"]
+    subscription_names   = ["relay-partner-key"]
+    named_value_names    = ["relay-backend-key"]
+    users                = ["owen.relay"]
+    grant_service_reader = true
   }
   pulse = {
     api_names     = ["pulse-internal-api"]
